@@ -7,11 +7,6 @@ on:
         description: 'Skip the HTTP attempt and use the official Turnstile browser flow'
         type: boolean
         default: false
-  schedule:
-    # UTC 06:20 / 07:20 = Beijing 14:20 / 15:20.
-    # The script waits until the configured Beijing check-in window (default 19:30).
-    - cron: '20 6 * * *'
-    - cron: '20 7 * * *'
 
 concurrency:
   group: glados-checkin
@@ -52,8 +47,8 @@ jobs:
           GLADOS_UA2: ${{ secrets.GLADOS_UA2 }}
           GLADOS2_UA: ${{ secrets.GLADOS2_UA }}
           DOMAIN: ${{ secrets.DOMAIN }}
-          NOTIFY: ${{ secrets.NOTIFY }}
-          # Explicitly disable automatic point exchange.
+          # Notifications intentionally disabled; the browser extension will handle local check-in.
+          # NOTIFY is no longer passed to the script.
           AUTO_EXCHANGE: 'false'
           EXCHANGE_THRESHOLD: ${{ secrets.EXCHANGE_THRESHOLD }}
           CHECKIN_WINDOW_START: ${{ vars.CHECKIN_WINDOW_START }}
